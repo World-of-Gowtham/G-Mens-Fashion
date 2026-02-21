@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success! | G Mens Fashion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #0f0f0f; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; text-align: center; }
+        
+        .success-container { animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        
+        /* The Cute Checkmark Animation */
+        .checkmark-circle {
+            width: 100px; height: 100px; border-radius: 50%;
+            background: #2ecc71; display: flex; justify-content: center;
+            align-items: center; margin: 0 auto 20px;
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.4);
+        }
+        .checkmark { font-size: 50px; animation: checkScale 0.5s 0.5s both; }
+
+        h1 { font-size: 2rem; margin-bottom: 10px; }
+        p { color: #888; margin-bottom: 30px; }
+        
+        .home-btn { padding: 12px 30px; border-radius: 25px; border: none; background: #ff5733; color: white; cursor: pointer; text-decoration: none; font-weight: 600; }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes checkScale {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="checkmark-circle">
+            <div class="checkmark">✓</div>
+        </div>
+        <h1>Order Placed!</h1>
+        <p>Your style is on its way. Thank you for shopping with G Mens Fashion!</p>
+        <a href="collection.html" class="home-btn" onclick="clearCart()">Continue Shopping</a>
+    </div>
+
+    <script>
+        function clearCart() {
+            localStorage.removeItem('gfashionsCart');
+        }
+        // Auto clear cart on load so they don't buy twice
+        localStorage.removeItem('gfashionsCart');
+    </script>
+</body>
+</html>

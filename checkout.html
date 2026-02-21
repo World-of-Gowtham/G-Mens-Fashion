@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | G Mens Fashion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #0f0f0f; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .checkout-card { background: #1a1a1a; padding: 30px; border-radius: 20px; width: 100%; max-width: 500px; border: 1px solid #333; }
+        h2 { margin-bottom: 20px; color: #ff5733; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.8rem; color: #888; margin-bottom: 5px; }
+        input, textarea { width: 100%; padding: 12px; background: #222; border: 1px solid #444; color: white; border-radius: 10px; outline: none; }
+        .pay-btn { width: 100%; padding: 15px; background: white; color: black; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+        .pay-btn:hover { background: #ff5733; color: white; }
+        .total-display { margin-top: 20px; text-align: center; font-size: 1.2rem; border-top: 1px solid #333; padding-top: 15px; }
+    </style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Shipping Details</title>
+    <style>
+        body { background: #0f0f0f; color: white; font-family: 'Poppins', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .box { background: #1a1a1a; padding: 30px; border-radius: 20px; width: 400px; border: 1px solid #333; }
+        input { width: 100%; padding: 10px; margin: 10px 0; background: #222; border: 1px solid #444; color: white; border-radius: 8px; }
+        .btn { width: 100%; padding: 12px; background: #ff5733; border: none; color: white; font-weight: 600; cursor: pointer; border-radius: 8px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Shipping Address</h2>
+        <p style="font-size: 0.8rem; color: #888; margin-bottom: 15px;">Payment Mode: Cash on Delivery</p>
+        <form onsubmit="event.preventDefault(); window.location.href='success.html';">
+            <input type="text" placeholder="Full Name" required>
+            <input type="tel" placeholder="Mobile Number" required>
+            <input type="text" placeholder="House No / Street" required>
+            <input type="text" placeholder="Pincode" required>
+            <button class="btn">Confirm Order</button>
+        </form>
+    </div>
+</body>
+</html>

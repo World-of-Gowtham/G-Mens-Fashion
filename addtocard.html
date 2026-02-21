@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | G Mens Fashion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #0f0f0f; color: white; min-height: 100vh; display: flex; flex-direction: column; }
+        
+        /* --- HEADER --- */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: #141414; border-bottom: 1px solid #333; }
+        .logo { font-size: 1.5rem; font-weight: 600; color: #fff; text-decoration: none; }
+        
+        /* --- MAIN LAYOUT --- */
+        .cart-container { display: flex; gap: 30px; padding: 40px 5%; flex-grow: 1; flex-wrap: wrap; }
+        .cart-items { flex: 2; min-width: 350px; }
+        .cart-summary { flex: 1; min-width: 300px; background: #1a1a1a; padding: 25px; border-radius: 20px; height: fit-content; border: 1px solid #333; }
+
+        /* --- ITEM CARDS --- */
+        .cart-item { display: flex; align-items: center; background: #1a1a1a; padding: 15px; border-radius: 15px; margin-bottom: 15px; border: 1px solid #222; position: relative; }
+        .cart-item img { width: 80px; height: 100px; object-fit: cover; border-radius: 10px; margin-right: 20px; }
+        .item-info h3 { font-size: 1rem; margin-bottom: 5px; }
+        .item-info p { color: #ff5733; font-weight: 600; }
+        .offer-tag { font-size: 0.7rem; background: #2ecc71; color: black; padding: 2px 8px; border-radius: 5px; margin-top: 5px; display: inline-block; }
+        .remove-btn { margin-left: auto; background: none; border: 1px solid #ff4d4d; color: #ff4d4d; padding: 5px 12px; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .remove-btn:hover { background: #ff4d4d; color: white; }
+
+        /* --- SUMMARY DETAILS --- */
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 15px; color: #bbb; }
+        .total-row { border-top: 1px solid #333; padding-top: 15px; font-size: 1.3rem; font-weight: 600; color: white; }
+        .discount-text { color: #2ecc71; }
+
+        /* --- OPTIONS --- */
+        .option-box { margin: 20px 0; padding: 15px; background: #222; border-radius: 12px; }
+        .option-box h4 { margin-bottom: 10px; font-size: 0.9rem; color: #ff5733; }
+        select, .payment-btn { width: 100%; padding: 10px; border-radius: 8px; background: #333; color: white; border: none; outline: none; }
+        
+        .ngo-box { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; cursor: pointer; }
+        
+        .checkout-btn { width: 100%; padding: 15px; background: white; color: black; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; margin-top: 20px; transition: 0.3s; }
+        .checkout-btn:hover { background: #ff5733; color: white; }
+
+        /* --- FOOTER --- */
+        footer { background: #141414; padding: 40px 5%; text-align: center; border-top: 1px solid #333; margin-top: 50px; }
+        .footer-mail { color: #ff5733; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="collection.html" class="logo">G Mens Fashion</a>
+        <a href="collection.html" style="color:white; text-decoration:none;">← Back to Shopping</a>
+    </nav>
+
+    <div class="cart-container">
+        <div class="cart-items" id="cart-list">
+            </div>
+
+        <div class="cart-summary">
+            <h3>Order Summary</h3>
+            <br>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>Offer (30% off > ₹1k)</span>
+                <span id="discount" class="discount-text">-₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery</span>
+                <span style="color: #2ecc71;">FREE</span>
+            </div>
+            
+            <div class="option-box">
+                <h4>Payment Method</h4>
+                <select id="payment-method">
+                    <option value="cod">Cash on Delivery</option>
+                </select>
+            </div>
+
+            <div class="ngo-box" onclick="toggleNgo()">
+                <input type="checkbox" id="ngo-check">
+                <span>Donate ₹10 to NGO (Environmental Care)</span>
+            </div>
+
+            <div class="summary-row total-row">
+                <span>Total</span>
+                <span id="final-total">₹0</span>
+            </div>
+
+            <button class="checkout-btn" onclick="processPayment()">Place Order</button>
+        </div>
+    </div>
+
+    <footer>
+        <h2 style="margin-bottom: 10px;">G Mens Fashion</h2>
+        <p style="color: #888; margin-bottom: 20px;">Premium quality. Modern styles. Best prices.</p>
+        <p>Any queries? Mail us at: <a href="mailto:zeromgowtham@gmail.com" class="footer-mail">zeromgowtham@gmail.com</a></p>
+        <div style="margin-top: 20px; font-size: 0.8rem; color: #444;">&copy; 2026 G Mens Fashion Private Ltd.</div>
+    </footer>
+
+    <script>
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('gfashionsCart')) || [];
+            const container = document.getElementById('cart-list');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:50px;">
+                    <h2>Your cart is empty</h2>
+                    <br><a href="collection.html" class="checkout-btn" style="text-decoration:none;">Go Shop Now</a>
+                </div>`;
+                updateSummary(0);
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = cart.map((item, index) => {
+                // Convert price string "1,299" to number 1299
+                const priceNum = parseInt(item.price.replace(/,/g, ''));
+                subtotal += priceNum;
+                
+                const hasOffer = priceNum > 1000;
+
+                return `
+                    <div class="cart-item">
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="item-info">
+                            <h3>${item.name}</h3>
+                            <p>₹${item.price}</p>
+                            ${hasOffer ? '<span class="offer-tag">30% OFF APPLIED</span>' : ''}
+                        </div>
+                        <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                    </div>
+                `;
+            }).join('');
+
+            updateSummary(subtotal);
+        }
+
+        function updateSummary(subtotal) {
+            const cart = JSON.parse(localStorage.getItem('gfashionsCart')) || [];
+            let discount = 0;
+
+            // Calculate 30% discount only for items above 1000
+            cart.forEach(item => {
+                const p = parseInt(item.price.replace(/,/g, ''));
+                if (p > 1000) {
+                    discount += (p * 0.30);
+                }
+            });
+
+            const ngoDonation = document.getElementById('ngo-check').checked ? 10 : 0;
+            const final = subtotal - discount + ngoDonation;
+
+            document.getElementById('subtotal').innerText = `₹${subtotal.toLocaleString()}`;
+            document.getElementById('discount').innerText = `-₹${Math.round(discount).toLocaleString()}`;
+            document.getElementById('final-total').innerText = `₹${Math.round(final).toLocaleString()}`;
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('gfashionsCart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('gfashionsCart', JSON.stringify(cart));
+            loadCart();
+        }
+
+        function toggleNgo() {
+            // Recalculate summary when checkbox clicked
+            const cart = JSON.parse(localStorage.getItem('gfashionsCart')) || [];
+            let subtotal = 0;
+            cart.forEach(item => subtotal += parseInt(item.price.replace(/,/g, '')));
+            updateSummary(subtotal);
+        }
+
+        // Replace your old processPayment function with this:
+function processPayment() {
+    const cart = JSON.parse(localStorage.getItem('gfashionsCart')) || [];
+    if(cart.length === 0) return alert("Cart is empty!");
+
+    const orderDate = new Date().toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+    });
+
+    // Create the order object
+    const newOrder = {
+        items: cart,
+        date: orderDate,
+        total: document.getElementById('final-total').innerText,
+        status: "Confirmed"
+    };
+
+    // Save to a new "myOrders" list
+    let orders = JSON.parse(localStorage.getItem('gfashionsOrders')) || [];
+    orders.push(newOrder);
+    localStorage.setItem('gfashionsOrders', JSON.stringify(orders));
+
+    // Clear cart and go to address page
+    localStorage.removeItem('gfashionsCart');
+    window.location.href = "checkout.html";
+}
+
+        loadCart();
+    </script>
+</body>
+</html>
